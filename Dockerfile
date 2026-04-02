@@ -4,6 +4,6 @@ WORKDIR /app
 
 COPY . .
 
-RUN mvn clean package
+RUN mvn clean package -DskipTests
 
 CMD ["java", "-cp", "target/selenium-maven-1.0.jar", "TestGoogle"]

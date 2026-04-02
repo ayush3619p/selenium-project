@@ -8,8 +8,10 @@ public class TestGoogle {
     @Test
     public void testGoogleTitle() {
 
+        System.setProperty("webdriver.chrome.driver", "C:\\chromedriver\\chromedriver.exe");
+
         ChromeOptions options = new ChromeOptions();
-        options.addArguments("--headless=new"); // IMPORTANT for Jenkins
+        options.addArguments("--headless=new");
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
 
@@ -17,8 +19,7 @@ public class TestGoogle {
 
         driver.get("https://www.google.com");
 
-        String title = driver.getTitle();
-        System.out.println("Page Title: " + title);
+        System.out.println("Page Title: " + driver.getTitle());
 
         driver.quit();
     }
